@@ -1,0 +1,257 @@
+.mongoose-page {
+    display: grid;
+    gap: 24px;
+    padding-top: 32px;
+    padding-bottom: 40px;
+}
+
+.mongoose-hero,
+.mongoose-panel,
+.mongoose-card {
+    min-width: 0;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+}
+
+.mongoose-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 32px;
+}
+
+.mongoose-hero h1 {
+    margin-bottom: 8px;
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.mongoose-hero p,
+.mongoose-panel p {
+    color: var(--text-secondary);
+}
+
+.mongoose-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mongoose-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.mongoose-button:hover {
+    background: var(--accent-hover);
+}
+
+.mongoose-button.secondary {
+    border-color: var(--border-color);
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+}
+
+.mongoose-button.secondary:hover {
+    background: var(--hover-bg);
+}
+
+.mongoose-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.mongoose-card {
+    display: grid;
+    gap: 10px;
+    padding: 24px;
+}
+
+.mongoose-card span {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.mongoose-card strong {
+    color: var(--text-primary);
+    font-size: clamp(20px, 3vw, 28px);
+    overflow-wrap: anywhere;
+}
+
+.mongoose-panel {
+    padding: 26px;
+}
+
+.mongoose-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.mongoose-panel-heading h2 {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.mongoose-count {
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: var(--role-bg);
+    color: var(--role-text);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mongoose-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 16px;
+    margin-bottom: 24px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+}
+
+.mongoose-options strong {
+    color: var(--text-primary);
+}
+
+.mongoose-panel h3 {
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.mongoose-note {
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.mongoose-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.mongoose-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.mongoose-table th,
+.mongoose-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: middle;
+}
+
+.mongoose-table th {
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.mongoose-table td {
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.mongoose-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.mongoose-table tbody tr:hover {
+    background: var(--hover-bg);
+}
+
+.mongoose-table code {
+    overflow-wrap: anywhere;
+    font-size: 13px;
+}
+
+.mongoose-type {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 7px;
+    background: var(--badge-bg);
+    color: var(--badge-text);
+    font-family: monospace;
+    font-size: 13px;
+}
+
+.mongoose-empty {
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px dashed var(--border-color);
+}
+
+@media (max-width: 900px) {
+    .mongoose-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mongoose-hero {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 560px) {
+    .mongoose-page {
+        padding-top: 18px;
+        gap: 16px;
+    }
+
+    .mongoose-hero,
+    .mongoose-panel,
+    .mongoose-card {
+        padding: 18px;
+    }
+
+    .mongoose-stats {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .mongoose-panel-heading {
+        flex-direction: column;
+    }
+
+    .mongoose-options {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .mongoose-actions {
+        width: 100%;
+    }
+
+    .mongoose-button {
+        flex: 1;
+    }
+}

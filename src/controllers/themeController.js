@@ -1,27 +1,34 @@
 export function setTheme(req, res) {
     const { theme, redirectTo } = req.body ?? {};
 
+    // Validate selected theme.
+
     if (theme !== "light" && theme !== "dark") {
         return res.status(400).send("Invalid theme");
     }
 
-    const secureCookies =
-        process.env.COOKIE_SECURE === undefined
-            ? process.env.NODE_ENV === "production"
-            : process.env.COOKIE_SECURE === "true";
+    // Save theme preference.
 
     res.cookie("theme", theme, {
         maxAge: 30 * 24 * 60 * 60 * 1000,
+
         httpOnly: true,
+
         sameSite: "lax",
-        secure: secureCookies,
+
+        secure: process.env.NODE_ENV === "production",
+
         path: "/",
     });
 
+    // Allowed application pages.
+
     const allowedPages =
-        /^\/(?:(?:users|articles)(?:\/\d+)?|database\/(?:articles(?:\/\d+)?|analytics|admin|benchmark)|auth\/(?:register|login|profile)|system)$/;
+        /^\/(?:(?:users|articles)(?:\/\d+)?|database\/(?:articles(?:\/\d+)?|analytics|admin|benchmark|mongoose)|auth\/(?:register|login|profile)|system)$/;
 
     let redirectPath = "/users";
+
+    // Validate redirect URL.
 
     if (
         typeof redirectTo === "string" &&

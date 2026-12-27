@@ -1,5 +1,10 @@
 import { Router } from "express";
 
+import {
+    renderMongooseDashboard,
+    getMongooseDashboardApi,
+} from "../controllers/mongooseDashboardController.js";
+
 import { getDatabaseBenchmark } from "../controllers/articleBenchmarkController.js";
 
 import {
@@ -208,6 +213,11 @@ router.delete(
 
 // ERROR HANDLER
 
+// MONGOOSE DASHBOARD
+
+router.get("/mongoose", renderMongooseDashboard);
+
+router.get("/api/mongoose", getMongooseDashboardApi);
 router.use(databaseErrorHandler);
 
 export default router;

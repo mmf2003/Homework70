@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0"
+        />
+
+        <title>Mongoose Dashboard | Node Dashboard</title>
+
+        <link rel="icon" href="/favicon.ico" />
+
+        <link
+            rel="stylesheet"
+            href="/css/style.css"
+        />
+
+        <link
+            rel="stylesheet"
+            href="/css/profile.css"
+        />
+
+        <link
+            rel="stylesheet"
+            href="/css/mongooseDashboard.css"
+        />
+    </head>
+
+    <body data-theme="<%= theme %>">
+        <%- include("partials/databaseHeader") %>
+
+        <main class="container mongoose-page">
+
+            <section class="mongoose-hero">
+                <div>
+                    <h1>Mongoose Dashboard</h1>
+
+                    <p>
+                        Explore data models, schema validation,
+                        indexes and MongoDB documents.
+                    </p>
+                </div>
+
+                <div class="mongoose-actions">
+                    <a
+                        href="/database/mongoose"
+                        class="mongoose-button secondary"
+                    >
+                        Refresh
+                    </a>
+
+                    <a
+                        href="/database/api/mongoose"
+                        class="mongoose-button"
+                    >
+                        View JSON API
+                    </a>
+                </div>
+            </section>
+
+            <section
+                class="mongoose-stats"
+                aria-label="Mongoose overview"
+            >
+                <article class="mongoose-card">
+                    <span>ODM</span>
+                    <strong><%= dashboard.odm %></strong>
+                </article>
+
+                <article class="mongoose-card">
+                    <span>Mongoose version</span>
+                    <strong><%= dashboard.version %></strong>
+                </article>
+
+                <article class="mongoose-card">
+                    <span>Data models</span>
+                    <strong>
+                        <%= dashboard.totalModels %>
+                    </strong>
+                </article>
+
+                <article class="mongoose-card">
+                    <span>Total documents</span>
+                    <strong>
+                        <%= dashboard.totalDocuments.toLocaleString("en-US") %>
+                    </strong>
+                </article>
+            </section>
+
+            <% dashboard.models.forEach((model) => { %>
+
+                <section class="mongoose-panel">
+
+                    <div class="mongoose-panel-heading">
+                        <div>
+                            <h2><%= model.name %></h2>
+
+                            <p>
+                                Collection:
+                                <code><%= model.collection %></code>
+                            </p>
+                        </div>
+
+                        <span class="mongoose-count">
+                            <%= model.count.toLocaleString("en-US") %>
+                            documents
+                        </span>
+                    </div>
+
+                    <div class="mongoose-options">
+
+                        <span>
+                            Timestamps:
+                            <strong>
+                                <%= model.options.timestamps ? "Enabled" : "Disabled" %>
+                            </strong>
+                        </span>
+
+                        <span>
+                            Strict mode:
+                            <strong>
+                                <%= String(model.options.strict) %>
+                            </strong>
+                        </span>
+
+                        <span>
+                            Version key:
+                            <strong>
+                                <%= model.options.versionKey === false
+                                    ? "Disabled"
+                                    : model.options.versionKey %>
+                            </strong>
+                        </span>
+
+                    </div>
+
+                    <h3>Schema fields</h3>
+
+                    <div class="mongoose-table-wrapper">
+                        <table class="mongoose-table" aria-label="Schema fields">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Field</th>
+                                    <th scope="col">Type</th>
+                                    <th scope="col">Required</th>
+                                    <th scope="col">Validation</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <% model.fields.forEach((field) => { %>
+                                    <tr>
+                                        <td>
+                                            <code><%= field.name %></code>
+                                        </td>
+
+                                        <td>
+                                            <span class="mongoose-type">
+                                                <%= field.type %>
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <%= field.required ? "Yes" : "No" %>
+                                        </td>
+
+                                        <td>
+                                            <%= field.rules.join(" · ") || "—" %>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Schema indexes</h3>
+
+                    <p class="mongoose-note">
+                        Declared indexes and the default MongoDB
+                        identifier index.
+                    </p>
+
+                    <div class="mongoose-table-wrapper">
+                        <table class="mongoose-table" aria-label="Schema indexes">
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Fields</th>
+                                    <th scope="col">Unique</th>
+                                    <th scope="col">Source</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <% model.indexes.forEach((index) => { %>
+                                    <tr>
+                                        <td>
+                                            <code>
+                                                <%= JSON.stringify(index.fields) %>
+                                            </code>
+                                        </td>
+
+                                        <td>
+                                            <%= index.unique ? "Yes" : "No" %>
+                                        </td>
+
+                                        <td>
+                                            <%= index.automatic
+                                                ? "MongoDB default"
+                                                : "Mongoose schema" %>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <h3>Sample documents</h3>
+
+                    <% if (model.samples.length === 0) { %>
+
+                        <p class="mongoose-empty">
+                            No documents in this collection.
+                        </p>
+
+                    <% } else { %>
+
+                        <div class="mongoose-table-wrapper">
+                            <table class="mongoose-table" aria-label="Sample documents">
+
+                                <thead>
+                                    <tr>
+                                        <th scope="col">ID</th>
+                                        <th scope="col">Title</th>
+                                        <th scope="col">Author</th>
+                                        <th scope="col">Category</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <% model.samples.forEach((document) => { %>
+                                        <tr>
+                                            <td><%= document.id %></td>
+
+                                            <td><%= document.title %></td>
+
+                                            <td><%= document.author %></td>
+
+                                            <td><%= document.category %></td>
+                                        </tr>
+                                    <% }) %>
+                                </tbody>
+
+                            </table>
+                        </div>
+
+                    <% } %>
+
+                </section>
+
+            <% }) %>
+
+        </main>
+    </body>
+</html>
