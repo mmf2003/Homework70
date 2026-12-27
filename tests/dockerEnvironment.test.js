@@ -190,7 +190,7 @@ describe("Docker Configuration Files", () => {
     it("should configure separate production port", () => {
         const compose = readFileSync("compose.prod.yaml", "utf8");
 
-        assert.match(compose, /127\.0\.0\.1:3001:3000/);
+        assert.match(compose, /127\.0\.0\.1:3004:3000/);
     });
 
     it("should configure production MongoDB authentication", () => {

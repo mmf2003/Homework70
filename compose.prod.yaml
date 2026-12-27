@@ -1,4 +1,4 @@
-name: homework68-production
+name: homework70-production
 
 services:
     app:
@@ -6,13 +6,14 @@ services:
             context: .
             dockerfile: Dockerfile.prod
 
-        image: homework68-app:production
-        container_name: homework68-prod-app
+        image: homework70-app:production
+
+        container_name: homework70-prod-app
 
         init: true
 
         ports:
-            - "127.0.0.1:3001:3000"
+            - "127.0.0.1:3004:3000"
 
         env_file:
             - .env.production
@@ -21,8 +22,8 @@ services:
             NODE_ENV: production
             PORT: 3000
             DOCKER_ENV: "true"
-            SESSION_COOKIE_NAME: homework68ProdSession
-            MONGODB_URI: mongodb://${MONGO_USER:?Required}:${MONGO_PASSWORD:?Required}@mongodb:27017/homework68?authSource=admin
+            SESSION_COOKIE_NAME: homework70ProdSession
+            MONGODB_URI: mongodb://${MONGO_USER:?Required}:${MONGO_PASSWORD:?Required}@mongodb:27017/homework70?authSource=admin
 
         depends_on:
             mongodb:
@@ -34,9 +35,13 @@ services:
                 - node
                 - -e
                 - "fetch('http://127.0.0.1:3000/ready', {signal: AbortSignal.timeout(3000)}).then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+
             interval: 15s
+
             timeout: 5s
+
             retries: 3
+
             start_period: 30s
 
         restart: unless-stopped
@@ -52,12 +57,13 @@ services:
 
     mongodb:
         image: mongo:8.0
-        container_name: homework68-prod-mongodb
+
+        container_name: homework70-prod-mongodb
 
         environment:
             MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:?Required}
             MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Required}
-            MONGO_INITDB_DATABASE: homework68
+            MONGO_INITDB_DATABASE: homework70
 
         volumes:
             - mongodb_production_data:/data/db
@@ -69,9 +75,13 @@ services:
                 - --quiet
                 - --eval
                 - "db.adminCommand('ping')"
+
             interval: 10s
+
             timeout: 5s
+
             retries: 5
+
             start_period: 30s
 
         restart: unless-stopped
