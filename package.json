@@ -1,7 +1,7 @@
 {
-    "name": "homework68",
+    "name": "homework70",
     "version": "1.0.0",
-    "description": "Dockerized Express application with MongoDB and Docker Compose",
+    "description": "Express application with MongoDB Atlas and Mongoose ODM",
     "main": "server.js",
     "type": "module",
     "scripts": {
@@ -17,7 +17,10 @@
         "docker:prod": "docker compose --env-file .env.production -f compose.prod.yaml up -d --build",
         "docker:prod:down": "docker compose --env-file .env.production -f compose.prod.yaml down",
         "docker:prod:logs": "docker compose --env-file .env.production -f compose.prod.yaml logs -f",
-        "test:integration": "node --test integration/mongoose.integration.js"
+        "test:integration": "node --test integration/mongoose.integration.js",
+        "docker:atlas": "docker compose -f compose.atlas.yaml up -d --build",
+        "docker:atlas:down": "docker compose -f compose.atlas.yaml down",
+        "docker:atlas:logs": "docker compose -f compose.atlas.yaml logs -f"
     },
     "license": "ISC",
     "dependencies": {

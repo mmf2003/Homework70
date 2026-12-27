@@ -1,6 +1,6 @@
 const API_URL = "/database/api/benchmark";
 
-const HISTORY_KEY = "homework67.benchmarkHistory.v1";
+const HISTORY_KEY = "homework70.benchmarkHistory.v1";
 
 const MAX_HISTORY = 20;
 

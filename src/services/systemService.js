@@ -15,7 +15,7 @@ function bytesToMb(bytes) {
 export function getHealthStatus() {
     return {
         status: "healthy",
-        service: "Homework68 Express",
+        service: "Homework70 Express",
         timestamp: new Date().toISOString(),
         uptime: Math.floor(process.uptime()),
     };
@@ -81,7 +81,7 @@ export async function getSystemStatus() {
         timestamp: new Date().toISOString(),
 
         application: {
-            name: "Homework68",
+            name: "Homework70",
             environment: process.env.NODE_ENV ?? "development",
             docker: process.env.DOCKER_ENV === "true",
             port: Number(process.env.PORT ?? 3000),

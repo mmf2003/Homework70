@@ -140,7 +140,7 @@ describe("Docker Configuration Files", () => {
     it("should use official Node.js base image", () => {
         const dockerfile = readFileSync("Dockerfile", "utf8");
 
-        assert.match(dockerfile, /FROM node:lts/);
+        assert.match(dockerfile, /^FROM node:24-bookworm-slim(?:\s|$)/m);
     });
 
     it("should expose application port", () => {

@@ -1,25 +1,31 @@
+# Dependencies
 node_modules
 npm-debug.log*
 
+# Git
 .git
 .gitignore
 
+# Environment variables
 .env
 .env.*
 !.env.example
-!.env.production.example
 
+# Test coverage
 coverage
 coverage-report.txt
 test-errors.txt
 
+# Logs
 *.log
-*cookies.txt
 
+# Editor settings
 .vscode
 .idea
 
+# Operating system
 .DS_Store
 Thumbs.db
 
-README.md
+# Temporary files
+*cookies.txt

@@ -1,13 +1,14 @@
+name: homework70
+
 services:
     app:
         build:
             context: .
             dockerfile: Dockerfile
 
-        image: homework68-app:1.0
-        container_name: homework68-app
+        image: homework70-app:1.0
 
-        init: true
+        container_name: homework70-app
 
         ports:
             - "127.0.0.1:3000:3000"
@@ -18,12 +19,27 @@ services:
         environment:
             NODE_ENV: development
             PORT: 3000
-            MONGODB_URI: mongodb://mongodb:27017/homework68
+            MONGODB_URI: mongodb://mongodb:27017/homework70
             DOCKER_ENV: "true"
 
         depends_on:
             mongodb:
                 condition: service_healthy
+
+        healthcheck:
+            test:
+                - CMD
+                - node
+                - -e
+                - "fetch('http://127.0.0.1:3000/ready').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+
+            interval: 15s
+
+            timeout: 5s
+
+            retries: 5
+
+            start_period: 30s
 
         volumes:
             - .:/app
@@ -31,31 +47,15 @@ services:
 
         command: npm run dev
 
-        healthcheck:
-            test:
-                - CMD
-                - node
-                - -e
-                - "fetch('http://127.0.0.1:3000/ready', {signal: AbortSignal.timeout(3000)}).then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
-            interval: 15s
-            timeout: 5s
-            retries: 3
-            start_period: 30s
-
         restart: unless-stopped
 
-        logging:
-            driver: json-file
-            options:
-                max-size: "10m"
-                max-file: "3"
-
         networks:
-            - homework68-network
+            - homework70-network
 
     mongodb:
         image: mongo:8.0
-        container_name: homework68-mongodb
+
+        container_name: homework70-mongodb
 
         volumes:
             - mongodb_data:/data/db
@@ -67,26 +67,24 @@ services:
                 - --quiet
                 - --eval
                 - "db.adminCommand('ping')"
+
             interval: 10s
+
             timeout: 5s
+
             retries: 5
+
             start_period: 20s
 
         restart: unless-stopped
 
-        logging:
-            driver: json-file
-            options:
-                max-size: "10m"
-                max-file: "3"
-
         networks:
-            - homework68-network
+            - homework70-network
 
 volumes:
     mongodb_data:
     node_modules:
 
 networks:
-    homework68-network:
+    homework70-network:
         driver: bridge

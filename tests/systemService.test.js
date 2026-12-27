@@ -50,7 +50,7 @@ describe("System Health Service", () => {
     it("should return application name", () => {
         const result = getHealthStatus();
 
-        assert.equal(result.service, "Homework68 Express");
+        assert.equal(result.service, "Homework70 Express");
     });
 
     it("should return valid timestamp", () => {
@@ -174,7 +174,7 @@ describe("System Information Service", () => {
         const result = await getSystemStatus();
 
         assert.equal(result.status, "healthy");
-        assert.equal(result.application.name, "Homework68");
+        assert.equal(result.application.name, "Homework70");
     });
 
     it("should return degraded system information", async (t) => {
